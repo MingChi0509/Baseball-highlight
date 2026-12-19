@@ -1,4 +1,4 @@
-# Mateo's Baseball Highlights Model: standalone CPU integration package
+#Baseball Highlights Model: standalone CPU integration package
 
 This package takes a baseball broadcast video and returns **one importance score per second**
 (higher = more important), plus a short label per second and the list of detected pitches.
