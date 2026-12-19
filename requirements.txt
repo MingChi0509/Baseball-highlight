@@ -1,0 +1,16 @@
+# Mateo's baseball highlights model - CPU inference requirements.
+# Tested in a clean Python 3.12.13 venv (macOS arm64) on 2026-12-17.
+#
+# Install PyTorch from the CPU-only index FIRST (no CUDA libraries, ~200 MB instead of several GB):
+#   pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+#   pip install -r requirements.txt
+#
+# System dependency: the `ffmpeg` binary (apt-get install -y ffmpeg). No ffprobe needed.
+# If ffmpeg cannot be installed system-wide, `pip install imageio-ffmpeg` provides a static binary
+# (the package finds it automatically), or point FFMPEG_BIN to any ffmpeg executable.
+torch==2.15.0
+transformers==5.27.0
+numpy==2.5.3          # same pin as Andrew's image; also tested with 2.5.5 in our own env
+# Resolved transitively in the tested venv (pin them too if you want a fully frozen install):
+# huggingface_hub==2.8.0 tokenizers==0.23.3 safetensors==0.8.0 PyYAML==6.0.5 regex==2026.12.10 tqdm==4.70.2
+# Only for running tests/: pytest

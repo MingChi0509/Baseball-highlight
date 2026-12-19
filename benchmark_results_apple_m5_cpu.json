@@ -1,0 +1,32 @@
+{
+ "measured": {
+  "video": "Mateo_Highlights_demo_clip_F2QVELDu_Y4_11m-21m.mp4",
+  "video_duration_s": 600.0,
+  "n_seconds_scored": 600,
+  "n_windows": 170,
+  "n_events": 14,
+  "model_load_s": 1.85,
+  "inference_s": 89.47,
+  "total_s": 91.32,
+  "real_time_factor": 0.1491,
+  "x_faster_than_real_time": 6.71,
+  "per_window_ms": 526.3,
+  "peak_rss_mb_after_load": 412.0,
+  "peak_rss_mb_total": 2696.0,
+  "device": "cpu",
+  "torch": "2.15.0",
+  "torch_threads": 4,
+  "cuda_available": false,
+  "machine": "arm64",
+  "system": "Darwin",
+  "python": "3.12.13",
+  "logical_cpus": 10,
+  "cpu_model": "Apple M5",
+  "ram_gb": 16.0
+ },
+ "estimated_linear_extrapolation_same_machine": {
+  "inference_s_for_10_min_video": 89.5,
+  "inference_s_for_3.6_h_game": 1932.5,
+  "note": "estimate = measured real-time factor x duration; excludes the one-off model load; audio of the whole range is held in RAM (16 kHz float32 = 3.8 MB/min), so RAM grows with duration (~0.8 GB extra for 3.6 h)."
+ }
+}
