@@ -1,0 +1,80 @@
+{
+ "description": "Values read from the checkpoints in this folder (torch.load) and from the inference code; nothing here is hand-tuned.",
+ "backbones_frozen_pretrained": {
+  "video": "MCG-NJU/videomae-base-finetuned-kinetics",
+  "audio": "MIT/ast-finetuned-audioset-10-10-0.4593",
+  "dim": 768,
+  "tokens_per_window": 8
+ },
+ "preprocessing": {
+  "window_s": 7.0,
+  "hop_s": 3.5,
+  "decode_fps": 6,
+  "frames_per_window": 16,
+  "frame_size": 224,
+  "frame_resize": "scale height to 224, center crop 224x224",
+  "video_norm_mean": [
+   0.485,
+   0.456,
+   0.406
+  ],
+  "video_norm_std": [
+   0.229,
+   0.224,
+   0.225
+  ],
+  "audio_sr": 16000,
+  "audio_channels": 1
+ },
+ "play_classes": [
+  "ball",
+  "strike",
+  "swing",
+  "hit",
+  "foul",
+  "in play",
+  "no activity"
+ ],
+ "highlight_model": {
+  "fusion": "concat",
+  "temporal": false,
+  "thr": 0.6918124556541443,
+  "val_score": 1.603875893371522,
+  "file": "model/best.pt",
+  "sha256": "51f91ef6d1451fefda6f35114a1c2b929a16ec666b3e5698dffc5308f0084966",
+  "n_params": 2648328,
+  "tokens_per_modality_T": 16,
+  "d_model": 256,
+  "heads": 4,
+  "note": "T=16: 8 tokens of the pitch window + 8 tokens of the window starting 7 s later (post-play context). thr = p_important threshold that maximised F1 on the 2 validation games.",
+  "sequence_chunk_L": 16,
+  "chunk_stride": 8
+ },
+ "pitch_detector": {
+  "fusion": "xattn",
+  "temporal": true,
+  "n_play": 1,
+  "thr": 0.7,
+  "kind": "dense",
+  "file": "model/detector.pt",
+  "sha256": "7e363f63f983668edadaa40d9813f28e3f7a8fd1f4c5546c79ce5ee1bfca0e99",
+  "n_params": 4753666,
+  "tokens_per_modality_T": 8,
+  "d_model": 256,
+  "heads": 4,
+  "context_windows_L": 64,
+  "chunk_stride": 32,
+  "event_min_gap_s": 12.0,
+  "note": "T=8: one 7 s window per position; temporal transformer over 64 consecutive windows (~3.7 min)"
+ },
+ "per_second_scores": {
+  "n_seconds": "floor(analysed duration); trailing partial second dropped",
+  "andrew_mode": {
+   "background": -1.0,
+   "peak_second": "floor(event_start + 5)",
+   "p_below_thr": "-1 + 1.8*p/thr",
+   "p_at_or_above_thr": "0.8 + 7.2*(p-thr)/(1-thr)"
+  },
+  "probability_mode": "max p_important of events overlapping the second, else 0"
+ }
+}

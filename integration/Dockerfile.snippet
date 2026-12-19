@@ -1,0 +1,26 @@
+# ---- Lines to add to Andrew's Dockerfile (python:3.12-slim, CPU-only) -------------------------
+# ffmpeg is already installed in his image via apt; keep it.
+# Assumes the package folder is copied next to the app as ./mateo_model in the build context.
+
+ENV HF_HOME=/opt/hf
+
+# 1) PyTorch CPU wheel (no CUDA), then the model requirements (numpy==2.5.3 matches his pin)
+RUN pip install --no-cache-dir torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+COPY mateo_model/requirements.txt /tmp/mateo_requirements.txt
+RUN pip install --no-cache-dir -r /tmp/mateo_requirements.txt
+
+# 2) Bake the two frozen pretrained backbones (~1.3 GB) into the image so the VM needs no internet
+RUN python -c "from transformers import VideoMAEModel, ASTModel, ASTFeatureExtractor as F; \
+VideoMAEModel.from_pretrained('MCG-NJU/videomae-base-finetuned-kinetics'); \
+ASTModel.from_pretrained('MIT/ast-finetuned-audioset-10-10-0.4593'); \
+F.from_pretrained('MIT/ast-finetuned-audioset-10-10-0.4593')"
+ENV HF_HUB_OFFLINE=1
+
+# 3) Package (code + trained weights, ~28 MB). The adapter: simplest is to commit
+#    mateo_model/integration/learned_adapter.py as app/learned_adapter.py in the app repo; otherwise copy it
+#    over in the image (adjust the destination to the image's WORKDIR layout):
+COPY mateo_model/ /app/mateo_model/
+# COPY mateo_model/integration/learned_adapter.py /app/app/learned_adapter.py
+ENV HL_PACKAGE_DIR=/app/mateo_model \
+    HL_DEVICE=cpu
+# Optional: HL_NUM_THREADS=<vCPUs> to pin torch threads; HL_LAZY_LOAD=1 to load models on first request
